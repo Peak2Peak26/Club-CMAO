@@ -31,9 +31,9 @@ a{display:inline-block;background:#1f9a4a;color:#fff;text-decoration:none;paddin
 // destinataires déjà fixés dans EmailJS — pas de risque à les exposer ici.
 // ⚠️ À REMPLACER une fois le service/template EmailJS créé pour CMAO
 // (copier le template d'un autre club et changer le(s) destinataire(s)).
-var EMAILJS_PUBLIC_KEY  = 'À_CONFIGURER';
-var EMAILJS_SERVICE_ID  = 'À_CONFIGURER';
-var EMAILJS_TEMPLATE_ID = 'À_CONFIGURER';
+var EMAILJS_PUBLIC_KEY  = 'v2EsCCD55O3D8WsVc';
+var EMAILJS_SERVICE_ID  = 'service_oqeqqsn';
+var EMAILJS_TEMPLATE_ID = 'template_w4bgpbl';
 
 (function(){ if (EMAILJS_PUBLIC_KEY !== 'À_CONFIGURER') emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); })();
 
@@ -139,6 +139,7 @@ function sendOrderNotification() {
   try { customer = JSON.parse(localStorage.getItem('cmao-customer') || '{}'); } catch (e) {}
 
   var templateParams = {
+    to_email: 'christian.poirier73@gmail.com',
     order_id: orderId,
     orders: orders,
     customer_name: customer.name || '',
