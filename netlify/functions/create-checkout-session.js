@@ -20,8 +20,10 @@ const SQUARE_API_BASE = process.env.SQUARE_ENV === 'sandbox'
 const PRODUCTS = {
   tshirt:    { name: 'T-Shirt — CMAO',    base: 2900 }, // en cents
   'tshirt-kidz': { name: 'T-Shirt (Kidz) — CMAO', base: 2700 },
+  'tshirt-femme': { name: 'T-Shirt (Femme) — CMAO', base: 2900 },
   'manches-longues': { name: 'T-Shirt Manches Longues — CMAO', base: 3500 },
   'manches-longues-kidz': { name: 'T-Shirt Manches Longues (Kidz) — CMAO', base: 3200 },
+  'manches-longues-femme': { name: 'T-Shirt Manches Longues (Femme) — CMAO', base: 3500 },
   crewneck:  { name: 'Crewneck — CMAO',   base: 4500 },
   'crewneck-kidz': { name: 'Crewneck (Kidz) — CMAO', base: 4200 },
   hoodie:    { name: 'Hoodie — CMAO',     base: 4900 },

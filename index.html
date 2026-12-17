@@ -191,20 +191,32 @@ footer{text-align:center;font-size:11px;color:var(--gray-500);padding:24px;borde
 <script>
 // ── CATALOGUE ──────────────────────────────────────────────────────────────
 var PRODUCTS = [
-  { id:'tshirt',    name:'T-Shirt',    price:29.00, img:'images/tshirt-cmao.png',    sizes:['S','M','L','XL','2XL','3XL','4XL'], sizeChart:'images/chart-tshirt-cmao.png', kidzId:'tshirt-kidz',
+  { id:'tshirt',    name:'T-Shirt',    price:29.00, img:'images/tshirt-cmao.png',    sizes:['S','M','L','XL','2XL','3XL','4XL'], sizeChart:'images/chart-tshirt-cmao.png', kidzId:'tshirt-kidz', femmeId:'tshirt-femme',
     colors:[
       { name:'Noir', img:'images/tshirt-cmao.png' },
       { name:'Gris Sport', img:'images/tshirt-cmao-gris.png' },
       { name:'Bleu Royal', img:'images/tshirt-cmao-bleu.png' }
     ] },
   { id:'tshirt-kidz', hidden:true, name:'T-Shirt (Kidz)', price:27.00, img:'images/tshirt-cmao.png', sizes:['XS','S','M','L','XL'] },
-  { id:'manches-longues', name:'T-Shirt Manches Longues', price:35.00, img:'images/manches-longues-cmao.png', sizes:['S','M','L','XL','2XL','3XL','4XL'], sizeChart:'images/chart-manches-longues-cmao.png', kidzId:'manches-longues-kidz',
+  { id:'tshirt-femme', hidden:true, name:'T-Shirt (Femme)', price:29.00, img:'images/tshirt-cmao.png', sizes:['XS','S','M','L','XL','2XL'], sizeChart:'images/chart-tshirt-cmao.png',
+    colors:[
+      { name:'Noir', img:'images/tshirt-cmao.png' },
+      { name:'Gris Sport', img:'images/tshirt-cmao-gris.png' },
+      { name:'Bleu Royal', img:'images/tshirt-cmao-bleu.png' }
+    ] },
+  { id:'manches-longues', name:'T-Shirt Manches Longues', price:35.00, img:'images/manches-longues-cmao.png', sizes:['S','M','L','XL','2XL','3XL','4XL'], sizeChart:'images/chart-manches-longues-cmao.png', kidzId:'manches-longues-kidz', femmeId:'manches-longues-femme',
     colors:[
       { name:'Noir', img:'images/manches-longues-cmao.png' },
       { name:'Gris Sport', img:'images/manches-longues-cmao-gris.png' },
       { name:'Bleu Royal', img:'images/manches-longues-cmao-bleu.png' }
     ] },
   { id:'manches-longues-kidz', hidden:true, name:'T-Shirt Manches Longues (Kidz)', price:32.00, img:'images/manches-longues-cmao.png', sizes:['XS','S','M','L','XL'] },
+  { id:'manches-longues-femme', hidden:true, name:'T-Shirt Manches Longues (Femme)', price:35.00, img:'images/manches-longues-cmao.png', sizes:['XS','S','M','L','XL','2XL'], sizeChart:'images/chart-manches-longues-cmao.png',
+    colors:[
+      { name:'Noir', img:'images/manches-longues-cmao.png' },
+      { name:'Gris Sport', img:'images/manches-longues-cmao-gris.png' },
+      { name:'Bleu Royal', img:'images/manches-longues-cmao-bleu.png' }
+    ] },
   { id:'crewneck',  name:'Crewneck',   price:45.00, img:'images/crewneck-cmao.png',  sizes:['S','M','L','XL','2XL','3XL','4XL'], sizeChart:'images/chart-crewneck-cmao.png', kidzId:'crewneck-kidz',
     colors:[
       { name:'Noir', img:'images/crewneck-cmao.png' },
@@ -287,12 +299,14 @@ function renderProducts() {
   grid.innerHTML = PRODUCTS.filter(function(p){ return !p.hidden; }).map(function(p, idx) {
     var aud = selectedAudience[p.id] || 'adulte';
     var kidzProd = p.kidzId ? PRODUCTS.filter(function(x){ return x.id === p.kidzId; })[0] : null;
-    var active = (aud === 'kidz' && kidzProd) ? kidzProd : p;
+    var femmeProd = p.femmeId ? PRODUCTS.filter(function(x){ return x.id === p.femmeId; })[0] : null;
+    var active = (aud === 'kidz' && kidzProd) ? kidzProd : (aud === 'femme' && femmeProd) ? femmeProd : p;
 
-    var audienceToggle = kidzProd ? (
+    var audienceToggle = (kidzProd || femmeProd) ? (
       '<div class="audience-toggle-row">' +
-        '<button type="button" class="audience-btn' + (aud !== 'kidz' ? ' active' : '') + '" onclick="selectAudience(\'' + p.id + '\',\'adulte\')">Adulte</button>' +
-        '<button type="button" class="audience-btn' + (aud === 'kidz' ? ' active' : '') + '" onclick="selectAudience(\'' + p.id + '\',\'kidz\')">Kidz</button>' +
+        '<button type="button" class="audience-btn' + (aud !== 'kidz' && aud !== 'femme' ? ' active' : '') + '" onclick="selectAudience(\'' + p.id + '\',\'adulte\')">Adulte</button>' +
+        (femmeProd ? '<button type="button" class="audience-btn' + (aud === 'femme' ? ' active' : '') + '" onclick="selectAudience(\'' + p.id + '\',\'femme\')">Femme</button>' : '') +
+        (kidzProd ? '<button type="button" class="audience-btn' + (aud === 'kidz' ? ' active' : '') + '" onclick="selectAudience(\'' + p.id + '\',\'kidz\')">Kidz</button>' : '') +
       '</div>'
     ) : '';
 
@@ -381,6 +395,7 @@ function addToCart(id) {
   var aud = selectedAudience[id] || 'adulte';
   var actualId = id;
   if (aud === 'kidz' && prod.kidzId) { actualId = prod.kidzId; prod = PRODUCTS.filter(function(p){ return p.id === actualId; })[0]; }
+  else if (aud === 'femme' && prod.femmeId) { actualId = prod.femmeId; prod = PRODUCTS.filter(function(p){ return p.id === actualId; })[0]; }
   var size = document.getElementById('size-' + id).value;
   var qty = Math.max(1, parseInt(document.getElementById('qty-' + id).value, 10) || 1);
   var color = prod.colors ? (selectedColors[id] || prod.colors[0].name) : null;
