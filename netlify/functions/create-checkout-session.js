@@ -18,7 +18,6 @@ const SQUARE_API_BASE = process.env.SQUARE_ENV === 'sandbox'
 // Catalogue = source de vérité des prix (jamais fait confiance aux prix envoyés
 // par le navigateur, pour éviter qu'un client modifie le prix côté client).
 const PRODUCTS = {
-  'test-1$': { name: 'Article Test — CMAO', base: 100 },
   tshirt:    { name: 'T-Shirt — CMAO',    base: 2900 }, // en cents
   'tshirt-kidz': { name: 'T-Shirt (Kidz) — CMAO', base: 2700 },
   'tshirt-femme': { name: 'T-Shirt (Femme) — CMAO', base: 2900 },
@@ -42,9 +41,9 @@ const BIG_SIZES = ['2XL', '3XL', '4XL'];
 const SURCHARGE_CENTS = 500; // +5,00 $ pour 2XL / 3XL / 4XL
 const VALID_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', 'Unique'];
 // Livraison en cents — mêmes zones que index.html et merci.html
-const LIVRAISON_STANDARD = 0;   // Québec — TEMPORAIRE: livraison gratuite pour test
-const LIVRAISON_HORS_QC  = 0;   // autres provinces — TEMPORAIRE: livraison gratuite pour test
-const LIVRAISON_USA      = 0;   // États-Unis — TEMPORAIRE: livraison gratuite pour test
+const LIVRAISON_STANDARD = 1500;   // Québec
+const LIVRAISON_HORS_QC  = 3500;   // autres provinces
+const LIVRAISON_USA      = 3500;   // États-Unis (aucune TPS/TVQ : vente expédiée hors Canada)
 // Régions éloignées : selon les 3 premiers caractères du code postal
 const ZONES_LIVRAISON = [
   { nom: 'Îles-de-la-Madeleine', codes: ['G4T'], prix: 4500 },
