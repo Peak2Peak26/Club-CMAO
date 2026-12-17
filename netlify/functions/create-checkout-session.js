@@ -42,9 +42,9 @@ const BIG_SIZES = ['2XL', '3XL', '4XL'];
 const SURCHARGE_CENTS = 500; // +5,00 $ pour 2XL / 3XL / 4XL
 const VALID_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', 'Unique'];
 // Livraison en cents — mêmes zones que index.html et merci.html
-const LIVRAISON_STANDARD = 1500;   // Québec
-const LIVRAISON_HORS_QC  = 3500;   // autres provinces
-const LIVRAISON_USA      = 3500;   // États-Unis (aucune TPS/TVQ : vente expédiée hors Canada)
+const LIVRAISON_STANDARD = 0;   // Québec — TEMPORAIRE: livraison gratuite pour test
+const LIVRAISON_HORS_QC  = 0;   // autres provinces — TEMPORAIRE: livraison gratuite pour test
+const LIVRAISON_USA      = 0;   // États-Unis — TEMPORAIRE: livraison gratuite pour test
 // Régions éloignées : selon les 3 premiers caractères du code postal
 const ZONES_LIVRAISON = [
   { nom: 'Îles-de-la-Madeleine', codes: ['G4T'], prix: 4500 },
