@@ -18,6 +18,7 @@ const SQUARE_API_BASE = process.env.SQUARE_ENV === 'sandbox'
 // Catalogue = source de vérité des prix (jamais fait confiance aux prix envoyés
 // par le navigateur, pour éviter qu'un client modifie le prix côté client).
 const PRODUCTS = {
+  'test-1$': { name: 'Article Test — CMAO', base: 100 },
   tshirt:    { name: 'T-Shirt — CMAO',    base: 2900 }, // en cents
   'tshirt-kidz': { name: 'T-Shirt (Kidz) — CMAO', base: 2700 },
   'tshirt-femme': { name: 'T-Shirt (Femme) — CMAO', base: 2900 },
